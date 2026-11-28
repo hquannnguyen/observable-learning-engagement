@@ -18,7 +18,7 @@
       "notes": "Human-verified lecture phase for first 60 seconds (0-60s) of recording on 2026-11-24."
     },
     {
-      "name": "discussion",
+      "name": "lecture",
       "start_ms": 60000,
       "end_ms": 250547,
       "verified": false,

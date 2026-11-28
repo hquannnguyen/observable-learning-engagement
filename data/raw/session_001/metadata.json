@@ -20,12 +20,12 @@
       "notes": "Human-verified lecture phase for first 60 seconds (0-60s) on 2026-11-24."
     },
     {
-      "name": "discussion",
+      "name": "lecture",
       "start_ms": 60000,
       "end_ms": 4750000,
       "verified": false,
       "phase_source": "METADATA_UNVERIFIED",
-      "notes": "Unverified remaining duration of session recording."
+      "notes": "Updated declared phase to lecture; remaining duration unverified."
     }
   ],
   "notes": "Lớp học thực hành có laptop đặt trên bàn, góc quay chéo trước từ trên cao (front_oblique)."

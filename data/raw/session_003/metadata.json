@@ -18,12 +18,12 @@
       "notes": "Human-verified lecture phase for first 60 seconds (0-60s) of recording on 2026-11-24."
     },
     {
-      "name": "discussion",
+      "name": "lecture",
       "start_ms": 60000,
       "end_ms": 900000,
       "verified": false,
       "phase_source": "METADATA_UNVERIFIED",
-      "notes": "Unverified legacy declaration for remaining duration; not verified by human annotators."
+      "notes": "Updated declared phase to lecture for remaining duration; not yet verified by human annotators."
     }
   ],
   "lighting_condition": "normal",
