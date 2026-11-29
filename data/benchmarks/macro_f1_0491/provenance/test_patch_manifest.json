@@ -1,0 +1,18 @@
+{
+  "base_sha256": "41004349c346830893cef2d9cd95a2bab791f963323c0153221377b6e5562e1e",
+  "original_review_base_sha256": "33a969478709aa3b7045df1c68c32667891e94316899f3627788083dc613b970",
+  "base_rows_changed_outside_patch": 1,
+  "patch_sha256": "554440ae0bdba75fedf01662808648097edeac60e7e9e0c10fa565674ee8eb91",
+  "excluded_queue_sha256": "d73807091e62f6278e6d24f162cae3c935d7573155a288e16ee324e6d65fb317",
+  "patch_rows": 250,
+  "unresolved_excluded": 213,
+  "patch_valid": 118,
+  "patch_occluded": 132,
+  "old_eligible": 3544,
+  "new_eligible": 3369,
+  "common_eligible": 3346,
+  "removed_from_score": 198,
+  "added_to_score": 23,
+  "changed_behavior_label_in_common": 72,
+  "patch_eligible_valid": 115
+}

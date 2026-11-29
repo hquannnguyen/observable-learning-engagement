@@ -1,0 +1,7 @@
+{
+  "model": "blend_full50",
+  "macro_f1": 0.4913624103694156,
+  "accuracy": 0.5363609379637875,
+  "test_scored_windows": 3369,
+  "human_evidence_test_subset": 244
+}
