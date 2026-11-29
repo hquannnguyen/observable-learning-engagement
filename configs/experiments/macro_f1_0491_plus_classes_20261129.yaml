@@ -1,0 +1,28 @@
+project:
+  id: CVF25PRJ10
+  task_code: CVFP26BCPPRJC012
+  seed: 42
+
+data:
+  dataset_version: macro-f1-0491-plus-classes-20261129
+  split_version: macro-f1-0491-frozen-val-test-20261127
+  feature_schema_version: posefeat-v2
+  short_clip_sessions: [class_1, class_2, class_3, class_4, class_5]
+
+training:
+  logistic:
+    C: 0.035
+    max_iter: 1000
+    class_weight: balanced
+  tcn:
+    hidden_size: 24
+    num_levels: 3
+    dropout: 0.35
+    epochs: 40
+    early_stopping_patience: 8
+    validation_subset: frozen_human_90
+    new_human_sample_weight: 1.0
+
+ensemble:
+  logistic_log_probability_offset: [0.35, 0.0, -0.35]
+  weights: [0.5, 0.5]

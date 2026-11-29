@@ -1,0 +1,317 @@
+{
+  "official_full_annotations": "D:\\ThiGiacMayTinh\\observable-learning-engagement\\data\\annotations",
+  "dual_annotations": "D:\\Downloads\\OJBS-CHATGPT\\dual_label_600_20261126",
+  "reference_600": "D:\\Downloads\\OJBS-CHATGPT\\dataset_600_tai_test_v2_20261126\\annotations\\all_600.csv",
+  "total": 23394,
+  "splits": {
+    "train": {
+      "rows": 9888,
+      "key_duplicates": {
+        "tool_a": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "tool_b": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_compare": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_consensus": {
+          "window_ids": 0,
+          "track_time": 0
+        }
+      },
+      "features_key_matches": 9888,
+      "tool_a_schema_valid": true,
+      "tool_a_schema_error_count": 0,
+      "tool_a_schema_error_examples": [],
+      "tool_a_states": {
+        "VALID": 7628,
+        "OCCLUDED": 2259,
+        "INVALID": 1
+      },
+      "tool_a_classes": {
+        "MODERATE_OBSERVED_PARTICIPATION": 4458,
+        "HIGH_OBSERVED_PARTICIPATION": 3098,
+        "LOW_OBSERVED_PARTICIPATION": 72
+      },
+      "tool_b_annotated": 0,
+      "tool_a_human_nominal_count": 7628,
+      "tool_a_human_flag_with_ai_evidence_count": 7545,
+      "tool_a_human_flag_with_direct_or_imported_evidence_count": 83,
+      "tool_a_human_flag_evidence_basis_counts": {
+        "AUTOMATED_POSE_PROXY": 7503,
+        "DIRECT_HUMAN_OBSERVATION": 83,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 42
+      },
+      "tool_a_evidence_basis_counts": {
+        "AUTOMATED_POSE_PROXY": 9756,
+        "DIRECT_HUMAN_OBSERVATION": 86,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 46
+      },
+      "tool_a_missing_zone_count": 0,
+      "tool_a_phase_counts": {
+        "lecture": 9888
+      },
+      "tool_a_confidence_zero": 0,
+      "sessions": {
+        "session_001": 4845,
+        "session_002": 4706,
+        "class_3": 82,
+        "class_1": 75,
+        "class_2": 73,
+        "class_5": 65,
+        "class_4": 42
+      },
+      "dual_origins": {
+        "AI_POSE_CONSENSUS": 5002,
+        "PENDING_REVIEW": 4686,
+        "REFERENCE_600": 200
+      },
+      "dual_accepted_states": {
+        "VALID": 4134,
+        "OCCLUDED": 868
+      },
+      "dual_agreement": 0.7880258899676376,
+      "dual_proposals_cover_all": true,
+      "dual_filled_rows_schema_valid": true,
+      "dual_filled_rows_schema_error_count": 0,
+      "dual_filled_rows_schema_error_examples": [],
+      "reference_v2_vs_tool_a_outcome_mismatches": 100,
+      "reference_v2_vs_tool_a_state_mismatches": 26,
+      "reference_v2_vs_dual_outcome_mismatches": 0,
+      "reference_v2_vs_dual_state_mismatches": 0,
+      "missing_media_or_pose": [],
+      "feature_archive": {
+        "shape": [
+          9888,
+          40,
+          94
+        ],
+        "all_values_finite": true,
+        "old_weak_targets_by_index": {
+          "1": 3419,
+          "-1": 3404,
+          "0": 2923,
+          "2": 142
+        }
+      },
+      "identical_feature_rows_in_earlier_splits": {}
+    },
+    "val": {
+      "rows": 8617,
+      "key_duplicates": {
+        "tool_a": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "tool_b": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_compare": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_consensus": {
+          "window_ids": 0,
+          "track_time": 0
+        }
+      },
+      "features_key_matches": 8617,
+      "tool_a_schema_valid": true,
+      "tool_a_schema_error_count": 0,
+      "tool_a_schema_error_examples": [],
+      "tool_a_states": {
+        "VALID": 6908,
+        "OCCLUDED": 1649,
+        "INVALID": 60
+      },
+      "tool_a_classes": {
+        "MODERATE_OBSERVED_PARTICIPATION": 3853,
+        "LOW_OBSERVED_PARTICIPATION": 1939,
+        "HIGH_OBSERVED_PARTICIPATION": 1116
+      },
+      "tool_b_annotated": 0,
+      "tool_a_human_nominal_count": 6908,
+      "tool_a_human_flag_with_ai_evidence_count": 6789,
+      "tool_a_human_flag_with_direct_or_imported_evidence_count": 119,
+      "tool_a_human_flag_evidence_basis_counts": {
+        "AI_REFERENCE_GUIDED_POSE_REVIEW": 5765,
+        "AUTOMATED_POSE_PROXY": 1009,
+        "EXISTING_HUMAN_ANNOTATION": 92,
+        "DIRECT_HUMAN_OBSERVATION": 27,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 15
+      },
+      "tool_a_evidence_basis_counts": {
+        "AI_REFERENCE_GUIDED_POSE_REVIEW": 7179,
+        "AUTOMATED_POSE_PROXY": 1214,
+        "EXISTING_HUMAN_ANNOTATION": 100,
+        "AI_TRACK_CONTINUITY_OBSERVATION": 60,
+        "DIRECT_HUMAN_OBSERVATION": 33,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 31
+      },
+      "tool_a_missing_zone_count": 0,
+      "tool_a_phase_counts": {
+        "lecture": 8617
+      },
+      "tool_a_confidence_zero": 0,
+      "sessions": {
+        "session_003": 4697,
+        "session_004": 3920
+      },
+      "dual_origins": {
+        "PENDING_REVIEW": 5171,
+        "AI_POSE_CONSENSUS": 3346,
+        "REFERENCE_600": 100
+      },
+      "dual_accepted_states": {
+        "VALID": 2678,
+        "OCCLUDED": 668
+      },
+      "dual_agreement": 0.7219449924567715,
+      "dual_proposals_cover_all": true,
+      "dual_filled_rows_schema_valid": true,
+      "dual_filled_rows_schema_error_count": 0,
+      "dual_filled_rows_schema_error_examples": [],
+      "reference_v2_vs_tool_a_outcome_mismatches": 0,
+      "reference_v2_vs_tool_a_state_mismatches": 0,
+      "reference_v2_vs_dual_outcome_mismatches": 0,
+      "reference_v2_vs_dual_state_mismatches": 0,
+      "missing_media_or_pose": [],
+      "feature_archive": {
+        "shape": [
+          8617,
+          40,
+          94
+        ],
+        "all_values_finite": true,
+        "old_weak_targets_by_index": {
+          "0": 4800,
+          "-1": 2286,
+          "1": 1227,
+          "2": 304
+        }
+      },
+      "identical_feature_rows_in_earlier_splits": {
+        "train": 0
+      }
+    },
+    "test": {
+      "rows": 4889,
+      "key_duplicates": {
+        "tool_a": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "tool_b": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_compare": {
+          "window_ids": 0,
+          "track_time": 0
+        },
+        "dual_consensus": {
+          "window_ids": 0,
+          "track_time": 0
+        }
+      },
+      "features_key_matches": 4889,
+      "tool_a_schema_valid": true,
+      "tool_a_schema_error_count": 0,
+      "tool_a_schema_error_examples": [],
+      "tool_a_states": {
+        "VALID": 3643,
+        "OCCLUDED": 1003,
+        "TRANSITION": 238,
+        "INVALID": 5
+      },
+      "tool_a_classes": {
+        "MODERATE_OBSERVED_PARTICIPATION": 2058,
+        "HIGH_OBSERVED_PARTICIPATION": 957,
+        "LOW_OBSERVED_PARTICIPATION": 628
+      },
+      "tool_b_annotated": 0,
+      "tool_a_human_nominal_count": 3643,
+      "tool_a_human_flag_with_ai_evidence_count": 3336,
+      "tool_a_human_flag_with_direct_or_imported_evidence_count": 307,
+      "tool_a_human_flag_evidence_basis_counts": {
+        "AI_REFERENCE_GUIDED_POSE_REVIEW": 3118,
+        "EXISTING_HUMAN_ANNOTATION": 256,
+        "AUTOMATED_POSE_PROXY": 155,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 63,
+        "DIRECT_HUMAN_OBSERVATION": 47,
+        "EXISTING_HUMAN_LABEL_AND_AI_FIVE_FRAME_BEHAVIOR": 4
+      },
+      "tool_a_evidence_basis_counts": {
+        "AI_REFERENCE_GUIDED_POSE_REVIEW": 3834,
+        "AUTOMATED_POSE_PROXY": 408,
+        "EXISTING_HUMAN_ANNOTATION": 276,
+        "AI_CLASSROOM_TRANSITION_CONTEXT": 237,
+        "AI_FIVE_FRAME_VISUAL_OBSERVATION": 71,
+        "DIRECT_HUMAN_OBSERVATION": 56,
+        "EXISTING_HUMAN_LABEL_AND_AI_FIVE_FRAME_BEHAVIOR": 4,
+        "AI_TRACK_CONTINUITY_OBSERVATION": 3
+      },
+      "tool_a_missing_zone_count": 0,
+      "tool_a_phase_counts": {
+        "lecture": 4889
+      },
+      "tool_a_confidence_zero": 0,
+      "sessions": {
+        "session_005": 3994,
+        "session_006": 895
+      },
+      "dual_origins": {
+        "PENDING_REVIEW": 3449,
+        "AI_POSE_CONSENSUS": 1140,
+        "REFERENCE_600": 300
+      },
+      "dual_accepted_states": {
+        "VALID": 842,
+        "OCCLUDED": 298
+      },
+      "dual_agreement": 0.6158723665371242,
+      "dual_proposals_cover_all": true,
+      "dual_filled_rows_schema_valid": true,
+      "dual_filled_rows_schema_error_count": 0,
+      "dual_filled_rows_schema_error_examples": [],
+      "reference_v2_vs_tool_a_outcome_mismatches": 19,
+      "reference_v2_vs_tool_a_state_mismatches": 19,
+      "reference_v2_vs_dual_outcome_mismatches": 7,
+      "reference_v2_vs_dual_state_mismatches": 7,
+      "missing_media_or_pose": [],
+      "feature_archive": {
+        "shape": [
+          4889,
+          40,
+          94
+        ],
+        "all_values_finite": true,
+        "old_weak_targets_by_index": {
+          "1": 2226,
+          "0": 1406,
+          "-1": 1257
+        }
+      },
+      "identical_feature_rows_in_earlier_splits": {
+        "train": 0,
+        "val": 0
+      }
+    }
+  },
+  "benchmark": "Same IMG_3354 recording across session_001 to session_006.",
+  "notes": [
+    "Nominal HUMAN is checked against stored annotation evidence.",
+    "Matching tensor hashes detects exact duplicates, not similar frames or repeated participants."
+  ],
+  "input_csv_sha256": {
+    "D:\\ThiGiacMayTinh\\observable-learning-engagement\\data\\annotations\\train_full_ai_assist\\annotator_a.csv": "f72262b46f8eab928fe5b190ebfa39f49ec7895eebf30602b591b48659561c14",
+    "D:\\ThiGiacMayTinh\\observable-learning-engagement\\data\\annotations\\val_full_ai_assist\\annotator_a.csv": "18a2c4f50c4eea376d43d0764207a129855636623a813ddb95370736e9824810",
+    "D:\\ThiGiacMayTinh\\observable-learning-engagement\\data\\annotations\\test_full_ai_assist\\annotator_a.csv": "b8c4fa3884381fd12b385c5e196675e0cc51a112b75d513a95d5c28584538c2d"
+  }
+}

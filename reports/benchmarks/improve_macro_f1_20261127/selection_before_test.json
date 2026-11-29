@@ -1,0 +1,290 @@
+{
+  "selected": "blend_full50",
+  "validation": {
+    "old_lstm_baseline": {
+      "selection_score": 0.4694317947870525,
+      "full_macro_f1": 0.5146186254749795,
+      "ref_macro_f1": 0.4242449640991255,
+      "full_acc": 0.5269907545481658,
+      "session_macro_f1": {
+        "session_003": 0.5313449194534102,
+        "session_004": 0.45425206334058776
+      },
+      "ref_support": 90
+    },
+    "old_tcn_baseline": {
+      "selection_score": 0.44223738543560376,
+      "full_macro_f1": 0.4852537676898083,
+      "ref_macro_f1": 0.39922100318139925,
+      "full_acc": 0.5096928124067999,
+      "session_macro_f1": {
+        "session_003": 0.5082694700400364,
+        "session_004": 0.4234137500465914
+      },
+      "ref_support": 90
+    },
+    "old_linear_aggregate_offset": {
+      "selection_score": 0.4897223252420497,
+      "full_macro_f1": 0.5244755711356106,
+      "ref_macro_f1": 0.45496907934848885,
+      "full_acc": 0.5353414852371011,
+      "session_macro_f1": {
+        "session_003": 0.5378875955042338,
+        "session_004": 0.4724183300729327
+      },
+      "ref_support": 90
+    },
+    "ref_led_tcn": {
+      "selection_score": 0.5733874879475668,
+      "full_macro_f1": 0.4211536323095762,
+      "ref_macro_f1": 0.7256213435855573,
+      "full_acc": 0.49075454816582165,
+      "session_macro_f1": {
+        "session_003": 0.4722499703113498,
+        "session_004": 0.3436273049366378
+      },
+      "ref_support": 90
+    },
+    "trainfull_boost": {
+      "selection_score": 0.4112950943695538,
+      "full_macro_f1": 0.43401089737343845,
+      "ref_macro_f1": 0.3885792913656691,
+      "full_acc": 0.4967193558007754,
+      "session_macro_f1": {
+        "session_003": 0.4208419224107911,
+        "session_004": 0.426824353059164
+      },
+      "ref_support": 90
+    },
+    "trainfull_trees": {
+      "selection_score": 0.3886162045665461,
+      "full_macro_f1": 0.4183916798589264,
+      "ref_macro_f1": 0.35884072927416577,
+      "full_acc": 0.4767372502236803,
+      "session_macro_f1": {
+        "session_003": 0.40580914080611613,
+        "session_004": 0.4148530955973752
+      },
+      "ref_support": 90
+    },
+    "trainref_linear": {
+      "selection_score": 0.5146335633687819,
+      "full_macro_f1": 0.40224811400426524,
+      "ref_macro_f1": 0.6270190127332985,
+      "full_acc": 0.46749179838950194,
+      "session_macro_f1": {
+        "session_003": 0.4570070135462623,
+        "session_004": 0.32484186917289115
+      },
+      "ref_support": 90
+    },
+    "trainref_trees": {
+      "selection_score": 0.5240709243458268,
+      "full_macro_f1": 0.4467596052041469,
+      "ref_macro_f1": 0.6013822434875067,
+      "full_acc": 0.4707724425887265,
+      "session_macro_f1": {
+        "session_003": 0.47366899511981364,
+        "session_004": 0.39224054203552666
+      },
+      "ref_support": 90
+    },
+    "blend_full25": {
+      "selection_score": 0.5626841342028142,
+      "full_macro_f1": 0.42872861963832,
+      "ref_macro_f1": 0.6966396487673082,
+      "full_acc": 0.49716671637339693,
+      "session_macro_f1": {
+        "session_003": 0.4745870888957023,
+        "session_004": 0.35601343426265214
+      },
+      "ref_support": 90
+    },
+    "blend_full25_offset": {
+      "selection_score": 0.5796940507847126,
+      "full_macro_f1": 0.42640689689010713,
+      "ref_macro_f1": 0.7329812046793179,
+      "full_acc": 0.5022368028631077,
+      "session_macro_f1": {
+        "session_003": 0.4727283849780867,
+        "session_004": 0.35230534498599103
+      },
+      "ref_support": 90
+    },
+    "blend_full50": {
+      "selection_score": 0.5884295555056042,
+      "full_macro_f1": 0.49473666460913696,
+      "ref_macro_f1": 0.6821224464020713,
+      "full_acc": 0.5254995526394274,
+      "session_macro_f1": {
+        "session_003": 0.5271322734889904,
+        "session_004": 0.42884631323668443
+      },
+      "ref_support": 90
+    },
+    "blend_full75": {
+      "selection_score": 0.5117394660036914,
+      "full_macro_f1": 0.5350279044396035,
+      "ref_macro_f1": 0.4884510275677792,
+      "full_acc": 0.5463763793617655,
+      "session_macro_f1": {
+        "session_003": 0.5608662993163379,
+        "session_004": 0.4647319147400643
+      },
+      "ref_support": 90
+    },
+    "blend_full75_offset": {
+      "selection_score": 0.5178668354006304,
+      "full_macro_f1": 0.534895066239252,
+      "ref_macro_f1": 0.5008386045620089,
+      "full_acc": 0.5515955860423502,
+      "session_macro_f1": {
+        "session_003": 0.5591616681357353,
+        "session_004": 0.46816705723471247
+      },
+      "ref_support": 90
+    }
+  },
+  "models": {
+    "old_lstm_baseline": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\lstm_baseline.pt",
+      "sha256": "611d56c30d8d4f440de83da19d30e58b9f9d1801b23979d79ffd6ae58b020fa1",
+      "type": "lstm",
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "old_tcn_baseline": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\tcn_baseline.pt",
+      "sha256": "ddf324fb63e785fce25c94d0f1c3fdc7e88ae84bfc0580a7304086d1b4f71cdd",
+      "type": "tcn",
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "old_linear_aggregate_offset": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\linear_aggregate.joblib",
+      "sha256": "cb605a71107bb980349ebbfa720af00badb5dcc9ea6ede79a765a0f7d0bfeada",
+      "type": "aggregate_linear",
+      "bias": [
+        0.35,
+        0.0,
+        -0.35
+      ]
+    },
+    "ref_led_tcn": {
+      "family": "ref",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\astra_retrain_20261126\\tcn_expanded_astra.pt",
+      "sha256": "57242ab5d616fbe76913e8c3d9582eb049fa32ff616766d97a869cfd415b89c0",
+      "origin": "earlier reference-led TCN"
+    },
+    "trainfull_boost": {
+      "family": "full",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainfull_boost.joblib",
+      "sha256": "da628e3540475801496c251223e4b77278bfb18b2a4da3b474af0dbcdfb61d86"
+    },
+    "trainfull_trees": {
+      "family": "full",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainfull_trees.joblib",
+      "sha256": "6a0e37e934328e03874a45ea26fed2823f4f6d863913ca076d48f0fe0724f61b"
+    },
+    "trainref_linear": {
+      "family": "ref",
+      "representation": "linear",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainref_linear.joblib",
+      "sha256": "f20ec67045590fd2ebc67ccb784fc28e2950912f385ccd21004c63c86445dd13"
+    },
+    "trainref_trees": {
+      "family": "ref",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainref_trees.joblib",
+      "sha256": "c7f5e3480c38b667bf4c45d88902046eb5109fadeb60cea3cecb111eed8530f3"
+    },
+    "blend_full25": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full25_offset": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "bias": [
+        -0.3,
+        0.0,
+        -0.3
+      ]
+    },
+    "blend_full50": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full75": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full75_offset": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        -0.3
+      ]
+    }
+  },
+  "best_full_branch": "old_linear_aggregate_offset",
+  "best_reference_branch": "ref_led_tcn"
+}
