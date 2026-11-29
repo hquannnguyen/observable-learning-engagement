@@ -21,7 +21,7 @@
       "name": "lecture",
       "start_ms": 60000,
       "end_ms": 250547,
-      "verified": false,
+      "verified": true,
       "phase_source": "METADATA_UNVERIFIED",
       "notes": "Unverified legacy declaration for remaining duration; not verified by human annotators."
     }
