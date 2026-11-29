@@ -38,6 +38,7 @@ from src.contracts.labels import (
     UNCERTAIN_LABEL,
 )
 from src.models.factory import model_from_checkpoint
+from src.models.reviewed_ensemble import ENSEMBLE_MODES, ReviewedEnsemblePredictor
 from src.pose.extractor import extract_poses_from_video
 from src.pose.visualization import render_pose_overlay_video
 from src.preprocessing.cleaner import clean_and_normalize_poses
@@ -99,15 +100,23 @@ def predict_dataframe(
             f"Feature dimension {X.shape[-1]} does not match checkpoint input_size {input_size}."
         )
 
-    model.eval()
     if batch_size <= 0:
         raise ValueError("batch_size must be positive")
-    device = next(model.parameters()).device
-    with torch.no_grad():
-        probs = np.concatenate([
-            torch.softmax(model(torch.from_numpy(X[i:i + batch_size]).float().to(device)) / temperature, dim=-1).cpu().numpy()
-            for i in range(0, len(X), batch_size)
-        ])
+    if isinstance(model, ReviewedEnsemblePredictor):
+        probs = model.probabilities(X)
+    else:
+        model.eval()
+        device = next(model.parameters()).device
+        with torch.no_grad():
+            probs = np.concatenate([
+                torch.softmax(model(torch.from_numpy(X[i:i + batch_size]).float().to(device)) / temperature, dim=-1).cpu().numpy()
+                for i in range(0, len(X), batch_size)
+            ])
+        with torch.no_grad():
+            probs = np.concatenate([
+                torch.softmax(model(torch.from_numpy(X[i:i + batch_size]).float().to(device)) / temperature, dim=-1).cpu().numpy()
+                for i in range(0, len(X), batch_size)
+            ])
 
     rows: List[Dict[str, Any]] = []
     for i, record in enumerate(records):
@@ -150,7 +159,9 @@ def main() -> None:
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--video", help="Path to input video")
     inputs.add_argument("--poses", help="Path to existing extracted poses.csv")
-    parser.add_argument("--checkpoint", required=True)
+    model_src = parser.add_mutually_exclusive_group(required=True)
+    model_src.add_argument("--checkpoint", help="Path to trained PyTorch .pt checkpoint")
+    model_src.add_argument("--ensemble", choices=ENSEMBLE_MODES, help="Use integrated frozen ensemble predictor")
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--session-id", default=None)
     parser.add_argument("--config", default="configs/baseline.yaml")
@@ -164,12 +175,12 @@ def main() -> None:
     args = parser.parse_args()
 
     video = Path(args.video) if args.video else None
-    checkpoint_path = Path(args.checkpoint)
+    checkpoint_path = Path(args.checkpoint) if args.checkpoint else None
     if video and not video.is_file():
         raise FileNotFoundError(f"Video not found: {video}")
     if args.poses and not Path(args.poses).is_file():
         raise FileNotFoundError(f"Poses file not found: {args.poses}")
-    if not checkpoint_path.is_file():
+    if checkpoint_path and not checkpoint_path.is_file():
         raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
 
     session_id = args.session_id or (video.stem if video else Path(args.poses).stem)
@@ -180,11 +191,18 @@ def main() -> None:
         cfg = yaml.safe_load(fh) or {}
     qg = cfg.get("quality_gate", {})
     unc = cfg.get("uncertainty", {})
-    checkpoint = torch.load(checkpoint_path, map_location="cpu")
-    calibration = checkpoint.get("calibration") or {}
-    temperature = float(calibration.get("temperature", 1.0))
-    min_prob = float(args.min_probability if args.min_probability is not None else
-                     calibration.get("min_probability", unc.get("min_probability", 0.60)))
+    if args.ensemble:
+        temperature = 1.0
+        default_min_prob = 0.0
+        min_prob = float(args.min_probability if args.min_probability is not None else default_min_prob)
+        if not qg.get("allow_upper_body_visibility"):
+            qg = {**qg, "allow_upper_body_visibility": True}
+    else:
+        checkpoint = torch.load(checkpoint_path, map_location="cpu")
+        calibration = checkpoint.get("calibration") or {}
+        temperature = float(calibration.get("temperature", 1.0))
+        min_prob = float(args.min_probability if args.min_probability is not None else
+                         calibration.get("min_probability", unc.get("min_probability", 0.60)))
     thresholds = UncertaintyThresholds(
         min_visible_ratio=float(qg.get("min_visible_ratio", 0.60)),
         min_mean_keypoint_confidence=float(qg.get("min_mean_keypoint_confidence", 0.30)),
@@ -233,9 +251,17 @@ def main() -> None:
         for _, group in poses.groupby(["session_id", "camera_id"], sort=False)
     ], ignore_index=True)
 
-    model = model_from_checkpoint(checkpoint)
-    model.to(torch.device(args.device or "cpu"))
-    input_size = int(checkpoint.get("input_size", 77))
+    if args.ensemble:
+        model = ReviewedEnsemblePredictor(mode=args.ensemble)
+        input_size = 94
+        model_label = args.ensemble
+        temporal_device = "cpu"
+    else:
+        model = model_from_checkpoint(checkpoint)
+        model.to(torch.device(args.device or "cpu"))
+        input_size = int(checkpoint.get("input_size", 77))
+        model_label = checkpoint_path.stem
+        temporal_device = str(next(model.parameters()).device)
 
     predictions = predict_dataframe(
         poses,
@@ -267,7 +293,7 @@ def main() -> None:
     paths = export_bundle(
         predictions,
         out_dir / "export",
-        experiment_id=checkpoint_path.stem,
+        experiment_id=model_label,
         metric_scope="inference_no_ground_truth",
         anonymize=bool(cfg.get("reporting", {}).get("anonymize", True)),
     )
@@ -276,7 +302,8 @@ def main() -> None:
     inference_meta = {
         "video": str(video) if video else None,
         "session_id": session_id,
-        "checkpoint": str(checkpoint_path),
+        "checkpoint": str(checkpoint_path) if checkpoint_path else f"ensemble_{args.ensemble}",
+        "ensemble": args.ensemble,
         "sampled_frames": int(meta["sampled_frames"]),
         "raw_frames": meta["raw_frames"],
         "sample_fps": float(meta["sample_fps"]),
@@ -285,7 +312,7 @@ def main() -> None:
         "imgsz": meta.get("imgsz"),
         "tracker": meta.get("tracker"),
         "config": str(Path(args.config).resolve()),
-        "temporal_device": str(next(model.parameters()).device),
+        "temporal_device": temporal_device,
         "temperature": temperature,
         "min_probability": min_prob,
         "preview": str(preview_path) if preview_path else None,

@@ -1,0 +1,147 @@
+{
+  "selected": "blend_full50",
+  "files": [
+    "linear_aggregate.joblib",
+    "tcn_expanded_astra.pt"
+  ],
+  "models": {
+    "old_lstm_baseline": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\lstm_baseline.pt",
+      "sha256": "611d56c30d8d4f440de83da19d30e58b9f9d1801b23979d79ffd6ae58b020fa1",
+      "type": "lstm",
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "old_tcn_baseline": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\tcn_baseline.pt",
+      "sha256": "ddf324fb63e785fce25c94d0f1c3fdc7e88ae84bfc0580a7304086d1b4f71cdd",
+      "type": "tcn",
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "old_linear_aggregate_offset": {
+      "family": "full",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\train_eval_relabel463_20261127\\linear_aggregate.joblib",
+      "sha256": "cb605a71107bb980349ebbfa720af00badb5dcc9ea6ede79a765a0f7d0bfeada",
+      "type": "aggregate_linear",
+      "bias": [
+        0.35,
+        0.0,
+        -0.35
+      ]
+    },
+    "ref_led_tcn": {
+      "family": "ref",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\astra_retrain_20261126\\tcn_expanded_astra.pt",
+      "sha256": "57242ab5d616fbe76913e8c3d9582eb049fa32ff616766d97a869cfd415b89c0",
+      "origin": "earlier reference-led TCN"
+    },
+    "trainfull_boost": {
+      "family": "full",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainfull_boost.joblib",
+      "sha256": "da628e3540475801496c251223e4b77278bfb18b2a4da3b474af0dbcdfb61d86"
+    },
+    "trainfull_trees": {
+      "family": "full",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainfull_trees.joblib",
+      "sha256": "6a0e37e934328e03874a45ea26fed2823f4f6d863913ca076d48f0fe0724f61b"
+    },
+    "trainref_linear": {
+      "family": "ref",
+      "representation": "linear",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainref_linear.joblib",
+      "sha256": "f20ec67045590fd2ebc67ccb784fc28e2950912f385ccd21004c63c86445dd13"
+    },
+    "trainref_trees": {
+      "family": "ref",
+      "representation": "trees",
+      "checkpoint": "D:\\Downloads\\OJBS-CHATGPT\\improve_macro_f1_20261127\\trainref_trees.joblib",
+      "sha256": "c7f5e3480c38b667bf4c45d88902046eb5109fadeb60cea3cecb111eed8530f3"
+    },
+    "blend_full25": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full25_offset": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "bias": [
+        -0.3,
+        0.0,
+        -0.3
+      ]
+    },
+    "blend_full50": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full75": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blend_full75_offset": {
+      "components": [
+        "old_linear_aggregate_offset",
+        "ref_led_tcn"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "bias": [
+        0.0,
+        0.0,
+        -0.3
+      ]
+    }
+  }
+}

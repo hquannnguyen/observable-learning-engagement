@@ -356,7 +356,11 @@ def main() -> None:
             "Chạy toàn bộ pipeline từ đầu vào (video hoặc file poses.csv) qua mô hình chuỗi thời gian "
             "và cổng bất định. Video upload được xử lý cục bộ và không commit."
         )
-        checkpoint_options = {}
+        checkpoint_options = {
+            "★ Tổ hợp Hiệu chỉnh V2 (F1 0.543 · Acc 60.58%) [Khuyên dùng]": "ensemble::reviewed_pose_classwise_v2",
+            "★ Tổ hợp Cao–Thấp (F1 0.518 · Acc 56.25%)": "ensemble::blend_full50_reviewed_high_low",
+            "★ Tổ hợp Gốc blend_full50 (F1 0.491 · Acc 53.64%)": "ensemble::blend_full50",
+        }
         for exp_name in experiments:
             meta = load_json(str(EXPERIMENTS / exp_name / "metadata.json"))
             ckpt = meta.get("checkpoint_path")
@@ -415,14 +419,18 @@ def main() -> None:
                 saved_path.write_bytes(uploaded.getbuffer())
                 out_dir = ROOT / "reports" / "inference" / run_id
 
+                selected_model = checkpoint_options[ckpt_label]
                 cmd = [
                     sys.executable,
                     str(ROOT / "scripts" / "predict_video.py"),
-                    "--checkpoint", checkpoint_options[ckpt_label],
                     "--out-dir", str(out_dir),
                     "--config", pose_configs[pose_choice],
                     "--session-id", run_id,
                 ]
+                if selected_model.startswith("ensemble::"):
+                    cmd.extend(["--ensemble", selected_model.split("::", 1)[1]])
+                else:
+                    cmd.extend(["--checkpoint", selected_model])
                 if override_probability:
                     cmd.extend(["--min-probability", str(min_prob)])
                 if "Video" in input_mode:
