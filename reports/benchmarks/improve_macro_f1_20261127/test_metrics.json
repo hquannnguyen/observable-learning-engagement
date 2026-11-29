@@ -1,0 +1,488 @@
+{
+  "selected": "blend_full50",
+  "test_n": 3369,
+  "human_review_or_import_n": 244,
+  "test_form_sha256": "3c1bc09f35ccbc787d95eca414b3204d05295d46120070be7a20fed7de4fa70b",
+  "models": {
+    "blend_full50": {
+      "n": 3369,
+      "accuracy": 0.5363609379637875,
+      "macro_f1": 0.4913624103694156,
+      "confusion_matrix": [
+        [
+          388,
+          61,
+          402
+        ],
+        [
+          344,
+          1130,
+          497
+        ],
+        [
+          113,
+          145,
+          289
+        ]
+      ],
+      "classes": [
+        "HIGH_OBSERVED_PARTICIPATION",
+        "MODERATE_OBSERVED_PARTICIPATION",
+        "LOW_OBSERVED_PARTICIPATION"
+      ],
+      "classification_report": {
+        "HIGH_OBSERVED_PARTICIPATION": {
+          "precision": 0.4591715976331361,
+          "recall": 0.45593419506462984,
+          "f1-score": 0.45754716981132076,
+          "support": 851.0
+        },
+        "MODERATE_OBSERVED_PARTICIPATION": {
+          "precision": 0.8458083832335329,
+          "recall": 0.5733130390664637,
+          "f1-score": 0.683398850922286,
+          "support": 1971.0
+        },
+        "LOW_OBSERVED_PARTICIPATION": {
+          "precision": 0.24326599326599327,
+          "recall": 0.5283363802559415,
+          "f1-score": 0.3331412103746398,
+          "support": 547.0
+        },
+        "accuracy": 0.5363609379637875,
+        "macro avg": {
+          "precision": 0.5160819913775542,
+          "recall": 0.5191945381290116,
+          "f1-score": 0.4913624103694156,
+          "support": 3369.0
+        },
+        "weighted avg": {
+          "precision": 0.6503145892714725,
+          "recall": 0.5363609379637875,
+          "f1-score": 0.5694805635951878,
+          "support": 3369.0
+        }
+      },
+      "human_review_or_import_only": {
+        "n": 244,
+        "accuracy": 0.47950819672131145,
+        "macro_f1": 0.4247246315362565,
+        "confusion_matrix": [
+          [
+            28,
+            11,
+            21
+          ],
+          [
+            17,
+            81,
+            61
+          ],
+          [
+            1,
+            16,
+            8
+          ]
+        ],
+        "classes": [
+          "HIGH_OBSERVED_PARTICIPATION",
+          "MODERATE_OBSERVED_PARTICIPATION",
+          "LOW_OBSERVED_PARTICIPATION"
+        ],
+        "classification_report": {
+          "HIGH_OBSERVED_PARTICIPATION": {
+            "precision": 0.6086956521739131,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.5283018867924528,
+            "support": 60.0
+          },
+          "MODERATE_OBSERVED_PARTICIPATION": {
+            "precision": 0.75,
+            "recall": 0.5094339622641509,
+            "f1-score": 0.6067415730337079,
+            "support": 159.0
+          },
+          "LOW_OBSERVED_PARTICIPATION": {
+            "precision": 0.08888888888888889,
+            "recall": 0.32,
+            "f1-score": 0.1391304347826087,
+            "support": 25.0
+          },
+          "accuracy": 0.47950819672131145,
+          "macro avg": {
+            "precision": 0.4825281803542673,
+            "recall": 0.43203354297693924,
+            "f1-score": 0.4247246315362565,
+            "support": 244.0
+          },
+          "weighted avg": {
+            "precision": 0.647516235051873,
+            "recall": 0.47950819672131145,
+            "f1-score": 0.539542148317508,
+            "support": 244.0
+          }
+        }
+      }
+    },
+    "old_linear_aggregate_offset": {
+      "n": 3369,
+      "accuracy": 0.40219649747699615,
+      "macro_f1": 0.33954204745031125,
+      "confusion_matrix": [
+        [
+          67,
+          79,
+          705
+        ],
+        [
+          343,
+          911,
+          717
+        ],
+        [
+          81,
+          89,
+          377
+        ]
+      ],
+      "classes": [
+        "HIGH_OBSERVED_PARTICIPATION",
+        "MODERATE_OBSERVED_PARTICIPATION",
+        "LOW_OBSERVED_PARTICIPATION"
+      ],
+      "classification_report": {
+        "HIGH_OBSERVED_PARTICIPATION": {
+          "precision": 0.1364562118126273,
+          "recall": 0.07873090481786134,
+          "f1-score": 0.09985096870342772,
+          "support": 851.0
+        },
+        "MODERATE_OBSERVED_PARTICIPATION": {
+          "precision": 0.8443002780352178,
+          "recall": 0.4622019279553526,
+          "f1-score": 0.5973770491803279,
+          "support": 1971.0
+        },
+        "LOW_OBSERVED_PARTICIPATION": {
+          "precision": 0.2095608671484158,
+          "recall": 0.6892138939670932,
+          "f1-score": 0.3213981244671782,
+          "support": 547.0
+        },
+        "accuracy": 0.40219649747699615,
+        "macro avg": {
+          "precision": 0.39677245233208697,
+          "recall": 0.41004890891343565,
+          "f1-score": 0.33954204745031125,
+          "support": 3369.0
+        },
+        "weighted avg": {
+          "precision": 0.5624428253458426,
+          "recall": 0.40219649747699615,
+          "f1-score": 0.4268946608443424,
+          "support": 3369.0
+        }
+      },
+      "human_review_or_import_only": {
+        "n": 244,
+        "accuracy": 0.319672131147541,
+        "macro_f1": 0.28263807020454734,
+        "confusion_matrix": [
+          [
+            14,
+            12,
+            34
+          ],
+          [
+            19,
+            58,
+            82
+          ],
+          [
+            2,
+            17,
+            6
+          ]
+        ],
+        "classes": [
+          "HIGH_OBSERVED_PARTICIPATION",
+          "MODERATE_OBSERVED_PARTICIPATION",
+          "LOW_OBSERVED_PARTICIPATION"
+        ],
+        "classification_report": {
+          "HIGH_OBSERVED_PARTICIPATION": {
+            "precision": 0.4,
+            "recall": 0.23333333333333334,
+            "f1-score": 0.29473684210526313,
+            "support": 60.0
+          },
+          "MODERATE_OBSERVED_PARTICIPATION": {
+            "precision": 0.6666666666666666,
+            "recall": 0.36477987421383645,
+            "f1-score": 0.4715447154471545,
+            "support": 159.0
+          },
+          "LOW_OBSERVED_PARTICIPATION": {
+            "precision": 0.04918032786885246,
+            "recall": 0.24,
+            "f1-score": 0.08163265306122448,
+            "support": 25.0
+          },
+          "accuracy": 0.319672131147541,
+          "macro avg": {
+            "precision": 0.3719489981785064,
+            "recall": 0.2793710691823899,
+            "f1-score": 0.28263807020454734,
+            "support": 244.0
+          },
+          "weighted avg": {
+            "precision": 0.5378258532652512,
+            "recall": 0.319672131147541,
+            "f1-score": 0.38811736315140977,
+            "support": 244.0
+          }
+        }
+      }
+    },
+    "ref_led_tcn": {
+      "n": 3369,
+      "accuracy": 0.5761353517364203,
+      "macro_f1": 0.48390325785163474,
+      "confusion_matrix": [
+        [
+          651,
+          190,
+          10
+        ],
+        [
+          381,
+          1208,
+          382
+        ],
+        [
+          190,
+          275,
+          82
+        ]
+      ],
+      "classes": [
+        "HIGH_OBSERVED_PARTICIPATION",
+        "MODERATE_OBSERVED_PARTICIPATION",
+        "LOW_OBSERVED_PARTICIPATION"
+      ],
+      "classification_report": {
+        "HIGH_OBSERVED_PARTICIPATION": {
+          "precision": 0.532733224222586,
+          "recall": 0.7649823736780259,
+          "f1-score": 0.6280752532561505,
+          "support": 851.0
+        },
+        "MODERATE_OBSERVED_PARTICIPATION": {
+          "precision": 0.722056186491333,
+          "recall": 0.6128868594622019,
+          "f1-score": 0.6630076838638859,
+          "support": 1971.0
+        },
+        "LOW_OBSERVED_PARTICIPATION": {
+          "precision": 0.1729957805907173,
+          "recall": 0.14990859232175502,
+          "f1-score": 0.16062683643486778,
+          "support": 547.0
+        },
+        "accuracy": 0.5761353517364203,
+        "macro avg": {
+          "precision": 0.4759283971015454,
+          "recall": 0.5092592751539943,
+          "f1-score": 0.48390325785163474,
+          "support": 3369.0
+        },
+        "weighted avg": {
+          "precision": 0.5850867941142655,
+          "recall": 0.5761353517364203,
+          "f1-score": 0.5726159290432105,
+          "support": 3369.0
+        }
+      },
+      "human_review_or_import_only": {
+        "n": 244,
+        "accuracy": 0.6270491803278688,
+        "macro_f1": 0.5424036281179138,
+        "confusion_matrix": [
+          [
+            42,
+            18,
+            0
+          ],
+          [
+            37,
+            102,
+            20
+          ],
+          [
+            1,
+            15,
+            9
+          ]
+        ],
+        "classes": [
+          "HIGH_OBSERVED_PARTICIPATION",
+          "MODERATE_OBSERVED_PARTICIPATION",
+          "LOW_OBSERVED_PARTICIPATION"
+        ],
+        "classification_report": {
+          "HIGH_OBSERVED_PARTICIPATION": {
+            "precision": 0.525,
+            "recall": 0.7,
+            "f1-score": 0.6,
+            "support": 60.0
+          },
+          "MODERATE_OBSERVED_PARTICIPATION": {
+            "precision": 0.7555555555555555,
+            "recall": 0.6415094339622641,
+            "f1-score": 0.6938775510204082,
+            "support": 159.0
+          },
+          "LOW_OBSERVED_PARTICIPATION": {
+            "precision": 0.3103448275862069,
+            "recall": 0.36,
+            "f1-score": 0.3333333333333333,
+            "support": 25.0
+          },
+          "accuracy": 0.6270491803278688,
+          "macro avg": {
+            "precision": 0.5303001277139208,
+            "recall": 0.5671698113207547,
+            "f1-score": 0.5424036281179138,
+            "support": 244.0
+          },
+          "weighted avg": {
+            "precision": 0.6532457132089693,
+            "recall": 0.6270491803278688,
+            "f1-score": 0.6338519014163042,
+            "support": 244.0
+          }
+        }
+      }
+    },
+    "old_tcn_baseline": {
+      "n": 3369,
+      "accuracy": 0.42327100029682396,
+      "macro_f1": 0.34692711667129245,
+      "confusion_matrix": [
+        [
+          48,
+          92,
+          711
+        ],
+        [
+          343,
+          1002,
+          626
+        ],
+        [
+          83,
+          88,
+          376
+        ]
+      ],
+      "classes": [
+        "HIGH_OBSERVED_PARTICIPATION",
+        "MODERATE_OBSERVED_PARTICIPATION",
+        "LOW_OBSERVED_PARTICIPATION"
+      ],
+      "classification_report": {
+        "HIGH_OBSERVED_PARTICIPATION": {
+          "precision": 0.10126582278481013,
+          "recall": 0.0564042303172738,
+          "f1-score": 0.07245283018867925,
+          "support": 851.0
+        },
+        "MODERATE_OBSERVED_PARTICIPATION": {
+          "precision": 0.8477157360406091,
+          "recall": 0.5083713850837138,
+          "f1-score": 0.6355851569933397,
+          "support": 1971.0
+        },
+        "LOW_OBSERVED_PARTICIPATION": {
+          "precision": 0.21949795680093404,
+          "recall": 0.6873857404021938,
+          "f1-score": 0.3327433628318584,
+          "support": 547.0
+        },
+        "accuracy": 0.42327100029682396,
+        "macro avg": {
+          "precision": 0.38949317187545107,
+          "recall": 0.4173871186010605,
+          "f1-score": 0.34692711667129245,
+          "support": 3369.0
+        },
+        "weighted avg": {
+          "precision": 0.5571654239525156,
+          "recall": 0.42327100029682396,
+          "f1-score": 0.44416928536463796,
+          "support": 3369.0
+        }
+      },
+      "human_review_or_import_only": {
+        "n": 244,
+        "accuracy": 0.36475409836065575,
+        "macro_f1": 0.2864968364968365,
+        "confusion_matrix": [
+          [
+            9,
+            14,
+            37
+          ],
+          [
+            13,
+            74,
+            72
+          ],
+          [
+            6,
+            13,
+            6
+          ]
+        ],
+        "classes": [
+          "HIGH_OBSERVED_PARTICIPATION",
+          "MODERATE_OBSERVED_PARTICIPATION",
+          "LOW_OBSERVED_PARTICIPATION"
+        ],
+        "classification_report": {
+          "HIGH_OBSERVED_PARTICIPATION": {
+            "precision": 0.32142857142857145,
+            "recall": 0.15,
+            "f1-score": 0.20454545454545456,
+            "support": 60.0
+          },
+          "MODERATE_OBSERVED_PARTICIPATION": {
+            "precision": 0.7326732673267327,
+            "recall": 0.46540880503144655,
+            "f1-score": 0.5692307692307692,
+            "support": 159.0
+          },
+          "LOW_OBSERVED_PARTICIPATION": {
+            "precision": 0.05217391304347826,
+            "recall": 0.24,
+            "f1-score": 0.08571428571428572,
+            "support": 25.0
+          },
+          "accuracy": 0.36475409836065575,
+          "macro avg": {
+            "precision": 0.36875858393292743,
+            "recall": 0.2851362683438155,
+            "f1-score": 0.2864968364968365,
+            "support": 244.0
+          },
+          "weighted avg": {
+            "precision": 0.5618242279375071,
+            "recall": 0.36475409836065575,
+            "f1-score": 0.43001342919375707,
+            "support": 244.0
+          }
+        }
+      }
+    }
+  }
+}

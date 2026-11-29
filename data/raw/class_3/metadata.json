@@ -1,0 +1,20 @@
+{
+  "session_id": "class_3",
+  "date": "2026-11-29",
+  "camera_id": "cam_A",
+  "fps": 30,
+  "resolution": "1906x1080",
+  "camera_view": "front",
+  "participants": 15,
+  "class_phase": [
+    {
+      "name": "lecture",
+      "start_ms": 0,
+      "end_ms": 17767
+    }
+  ],
+  "lighting_condition": "normal",
+  "consent_confirmed": true,
+  "source_video": "data/raw/class_3.mp4",
+  "notes": "Metadata added on 2026-11-29; technical video fields extracted from data/raw/class_3.mp4 (participants=15 from max per-frame detections in class_3_cam_A_poses.csv); camera_view, lighting_condition, consent_confirmed and lecture phase confirmed by user."
+}

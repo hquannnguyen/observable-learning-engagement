@@ -1,0 +1,22 @@
+project:
+  id: CVF25PRJ10
+  task_code: CVFP26BCPPRJC012
+  seed: 42
+
+data:
+  dataset_version: tcn-human-only-train-20261129
+  split_version: macro-f1-0491-frozen-val-test-20261127
+  feature_schema_version: posefeat-v2
+  training_label_policy: human_only
+  expected_train_windows: 7181
+  short_clip_sessions: [class_1, class_2, class_3, class_4, class_5]
+
+training:
+  tcn:
+    hidden_size: 24
+    num_levels: 3
+    dropout: 0.35
+    epochs: 40
+    early_stopping_patience: 8
+    validation_subset: frozen_human_90
+  form_label_weight: 1.0

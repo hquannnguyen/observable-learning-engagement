@@ -1,0 +1,69 @@
+﻿audit_id,window_id,target,origin,state_review,new_label_review,training_target,review_used,support_quarters,evidence
+W006,session_001_cam_A_trk006_w0290,LOW_OBSERVED_PARTICIPATION,TWO_HUMAN_AGREED,VALID,MODERATE,2,two_rater_conflict,2.0,Đổi hướng mặt và tay lên cạnh đầu; không có bằng chứng đọc hoặc viết.
+R013,session_001_cam_A_trk112_w0002,LOW_OBSERVED_PARTICIPATION,TWO_HUMAN_AGREED,OCCLUDED,,2,excluded_from_new_branch,0.0,Người ngồi trước che tay và mặt bàn xuyên suốt các mốc.
+W014,session_002_cam_A_trk006_w0212,LOW_OBSERVED_PARTICIPATION,TAI_PRIORITY,VALID,MODERATE,2,two_rater_conflict,2.0,Đầu tựa nhẹ trên tay và hướng thấp trước màn hình; chưa thấy thao tác học rõ.
+R032,session_002_cam_A_trk274_w0140,LOW_OBSERVED_PARTICIPATION,TWO_HUMAN_AGREED,VALID,MODERATE,2,two_rater_conflict,2.0,Giữ đầu cao hơn vai và nhìn xuống nhẹ; chưa thấy gục hẳn hoặc thao tác học rõ.
+R033,session_002_cam_A_trk432_w0056,MODERATE_OBSERVED_PARTICIPATION,TAI_PRIORITY,INVALID,,1,excluded_from_new_branch,0.0,Khung theo dõi chỉ chứa phần áo ở rìa và không chứa đầu người.
+N001,session_001_cam_A_trk001_w0076,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Nửa đầu quay ngang với tay khoanh rồi hạ đầu đưa tay về bàn ở cuối.
+R002,session_001_cam_A_trk001_w0107,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Cúi về bàn xuyên suốt nhưng vật và động tác ở tay không đủ rõ để phân biệt.
+R003,session_001_cam_A_trk001_w0183,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,2,excluded_from_new_branch,0.0,Nghiêng người sâu về trái; đối tượng đang hướng tới nằm ngoài đoạn cắt.
+W002,session_001_cam_A_trk001_w0411,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,LOW,2,reviewed,4.0,Thân gập sâu với đầu ngay phía trên cẳng tay xuyên suốt.
+R004,session_001_cam_A_trk002_w0008,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,4.0,Đầu nâng về trước trái qua các mốc; một tay đưa gần mặt nhưng hướng thân ổn định.
+N002,session_001_cam_A_trk002_w0050,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Hai mốc đầu nhìn xuống rồi xoay đầu trái; vai và cổ không duy trì cùng hướng cả đoạn.
+W003,session_001_cam_A_trk002_w0391,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Ngồi chống cằm và hướng thấp về màn hình; chưa thấy viết hoặc gục.
+N003,session_001_cam_A_trk003_w0006,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đầu hướng trước trái lúc đầu rồi lần lượt hạ xuống laptop và mặt bàn.
+R008,session_001_cam_A_trk003_w0011,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,0,excluded_from_new_branch,0.0,Đầu cúi về vùng bàn; động tác bàn tay và dụng cụ ở dưới mép ảnh.
+R009,session_001_cam_A_trk003_w0017,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,0,excluded_from_new_branch,0.0,Nhìn xuống ở các mốc; chưa thấy tay thao tác đủ rõ.
+W004,session_001_cam_A_trk003_w0045,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,LOW,2,reviewed,3.0,Xoay thân ra sau và chỉnh áo trong phần lớn dải ảnh.
+W005,session_001_cam_A_trk003_w0321,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,LOW,2,reviewed,4.0,Quay hẳn vai và đầu sang người bên cạnh trong cả năm mốc.
+N004,session_001_cam_A_trk005_w0011,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Mặt hướng thấp về laptop và thay đổi tư thế ngồi; chưa thấy thao tác học rõ kéo dài.
+N005,session_001_cam_A_trk007_w0004,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Nhìn vào và cầm dịch tờ giấy trên bàn ở phần lớn dải ảnh; có lúc quay ngắn sang bên cạnh.
+N006,session_001_cam_A_trk007_w0032,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Tay giữ bút ở vùng trang giấy trong dải ảnh và thực hiện thao tác trên giấy trong khi nhìn xuống.
+R010,session_001_cam_A_trk007_w0051,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đầu hạ trong đầu đoạn và nâng sang hướng bên ở cuối đoạn.
+N008,session_001_cam_A_trk007_w0128,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Nghiêng nhìn qua trái ở đầu đoạn và nâng tờ giấy xem ở hai mốc cuối.
+R012,session_001_cam_A_trk023_w0039,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đang chống mặt rồi thay đổi hướng đầu và hạ tay.
+R014,session_001_cam_A_trk159_w0035,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,2,excluded_from_new_branch,0.0,Đầu cúi sâu; tư thế cổ thấy được nhưng bàn tay và điểm tựa chưa đủ rõ.
+R015,session_001_cam_A_trk167_w0039,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,0,excluded_from_new_branch,0.0,Hướng về bàn với một phần tay sát mép ảnh; chưa thấy rõ thao tác hay vật dụng.
+W009,session_001_cam_A_trk222_w0065,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Mặt được che bằng khẩu trang và tay ở dưới mép bàn; góc nhìn không đủ để xác định hướng học.
+N009,session_002_cam_A_trk001_w0156,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đầu hạ rồi nâng nghiêng và đổi hướng khi hai tay khoanh; chưa duy trì một tín hiệu rõ đủ ba phần tư.
+R020,session_002_cam_A_trk001_w0159,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,LOW,2,reviewed,3.0,Vai thân xoay ra phía sau rồi hướng sang cạnh ghế; duy trì lệch khỏi phía giảng.
+R021,session_002_cam_A_trk001_w0308,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Bốn mốc sau đầu nâng ổn định về trước trái; một tay tựa gần miệng.
+R022,session_002_cam_A_trk001_w0372,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đầu hướng trái thấp nhẹ rồi hạ xuống gần bàn cuối đoạn; tay còn lại gần bàn.
+R023,session_002_cam_A_trk001_w0420,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Bốn mốc đầu giữ mặt nâng về trước trái; cuối đoạn mới cúi.
+R024,session_002_cam_A_trk002_w0024,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,4.0,Đầu và thân giữ hướng trước trái xuyên suốt khi tựa tay dưới cằm.
+R025,session_002_cam_A_trk002_w0043,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Sau mốc đầu nhìn xuống thì đầu nâng và hướng trước trái ổn định khi tay gần má.
+W012,session_002_cam_A_trk002_w0161,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Đầu và vai quay ra sau trong các mốc đầu rồi trở về trước khi hết đoạn.
+R026,session_002_cam_A_trk002_w0307,LOW_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Nhìn xuống và chuyển tay từ sát bàn lên tai; chưa thấy hành vi đậm đủ ba phần tư.
+R027,session_002_cam_A_trk004_w0062,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,4.0,Đầu nâng và mặt hướng trước trái qua cả năm mốc.
+N011,session_002_cam_A_trk007_w0057,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Tay khoanh và đầu hạ nhẹ đầu đoạn rồi nhấc lên; vẫn nhìn thấy rõ tư thế.
+N012,session_002_cam_A_trk007_w0125,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Tay khoanh và nhìn xuống nhẹ nhưng đầu vẫn nâng khỏi tay và bàn.
+R028,session_002_cam_A_trk007_w0303,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,HIGH,0,reviewed,3.0,Đầu nâng quay về trước trái ở bốn mốc cuối sau mốc đầu nhìn xuống.
+N015,session_002_cam_A_trk372_w0127,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Người áo đen phía sau hạ đầu trong hai mốc đầu rồi nâng lên và đưa tay gần tai.
+R034,session_002_cam_A_trk501_w0005,HIGH_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Tựa má vào tay nhìn chếch xuống ổn định; thân vẫn ngồi tương đối thẳng.
+N016,session_002_cam_A_trk584_w0030,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Tư thế ngồi tương đối thẳng nhìn về laptop; phần tay hầu hết dưới màn hình.
+W018,session_002_cam_A_trk617_w0017,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_PRIOR,VALID,MODERATE,1,reviewed,2.0,Chuyển từ đầu nâng tựa tay sang cúi nhìn xuống trong cùng cửa sổ.
+R001,session_001_cam_A_trk001_w0030,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Đầu cúi và tay chạm tóc rồi hạ xuống; phần thân vẫn ngồi trên ghế.
+N007,session_001_cam_A_trk007_w0068,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,OCCLUDED,,1,excluded_from_new_branch,0.0,Tay và áo của người cạnh che phần lớn đầu thân ở nhiều mốc.
+W007,session_001_cam_A_trk021_w0068,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,OCCLUDED,,2,excluded_from_new_branch,0.0,Người ngồi trước và cạnh khung che phần lớn tay và bàn.
+R005,session_001_cam_A_trk002_w0101,MODERATE_OBSERVED_PARTICIPATION,AI_STUDIO_V2_FOCUSED_2,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Tay che vùng trán và đầu cúi; vùng bàn không đủ rõ để xác định hành vi.
+W008,session_001_cam_A_trk112_w0038,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,OCCLUDED,,1,excluded_from_new_branch,0.0,Màn hình che vùng tay và vật dụng xuyên suốt nên không phân biệt được việc đang làm.
+R011,session_001_cam_A_trk007_w0127,HIGH_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Xoay qua lại khi nghiêng cạnh người ngồi bên; hướng thay đổi qua các mốc.
+W001,session_001_cam_A_trk001_w0404,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,LOW,2,reviewed,4.0,Đầu gập xuống sát cẳng tay và mặt bàn cả năm mốc.
+R006,session_001_cam_A_trk002_w0404,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Mắt hướng xuống nhẹ và tay tựa cằm; đầu vẫn nâng khỏi tay và mặt bàn.
+R007,session_001_cam_A_trk002_w0409,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Đầu giữ góc thấp nhẹ và tay đặt gần miệng; chưa thấy ghi chép hoặc gục rõ.
+R016,session_001_cam_A_trk274_w0185,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Cúi sâu thấy rõ phần tóc; điểm tiếp xúc đầu với bàn hay tay chưa rõ.
+R017,session_001_cam_A_trk274_w0188,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Cúi sâu liên tục và tay nằm sát cạnh ảnh; chưa xác định được vật và hướng nhìn.
+R018,session_002_cam_A_trk001_w0016,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,LOW,2,reviewed,4.0,Đầu gục sát vùng tay gập và thân gập sâu xuyên suốt các ảnh.
+W013,session_002_cam_A_trk004_w0021,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,OCCLUDED,,1,excluded_from_new_branch,0.0,Mép laptop và người ngồi trước che tay ở hầu hết các ảnh.
+R029,session_002_cam_A_trk274_w0046,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Cúi sâu nhưng tay và mặt bàn nằm ngoài vùng cắt nên khó phân biệt ghi chép với gục.
+R030,session_002_cam_A_trk274_w0070,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,REVIEW_UNCERTAIN,,1,excluded_from_new_branch,0.0,Đầu hạ sâu liên tục; không thấy vị trí bàn tay hoặc điểm tựa đầu.
+R019,session_002_cam_A_trk001_w0072,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,LOW,2,reviewed,4.0,Đầu gục sát vùng tay gập xuyên suốt và thân giữ tư thế gập sâu.
+R031,session_002_cam_A_trk274_w0098,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,REVIEW_UNCERTAIN,,2,excluded_from_new_branch,0.0,Đầu cúi và tay chạm thái dương nhưng phần bàn chưa đủ rõ.
+W017,session_002_cam_A_trk505_w0052,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Cổ cúi nhẹ và ngón tay ở sát miệng; chưa thấy động tác với tài liệu.
+N013,session_002_cam_A_trk007_w0137,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,HIGH,0,reviewed,4.0,Hướng đầu và vai về trước trái ổn định xuyên suốt khi thân ngồi thẳng.
+N014,session_002_cam_A_trk007_w0146,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,MODERATE,1,reviewed,2.0,Mặt nhìn trước trái ở giữa đoạn rồi đưa tay lên tai và xoay ngang ở cuối đoạn.
+W015,session_002_cam_A_trk007_w0176,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,HIGH,0,reviewed,4.0,Mặt và vai nâng ổn định về phía giảng trước trái ở cả năm ảnh.
+N010,session_002_cam_A_trk004_w0198,HIGH_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,HIGH,0,reviewed,3.0,Đầu nâng ổn định về trước trái ở bốn mốc cuối và thân ngồi thẳng.
+W010,session_002_cam_A_trk001_w0217,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,LOW,2,reviewed,4.0,Gục đầu trực tiếp lên cánh tay đã khoanh trên bàn ở cả năm mốc.
+W016,session_002_cam_A_trk274_w0237,MODERATE_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,OCCLUDED,,1,excluded_from_new_branch,0.0,Người bên trước che tay và phần lớn vùng bàn cả đoạn.
+W011,session_002_cam_A_trk001_w0240,LOW_OBSERVED_PARTICIPATION,TRAIN_FULL_SNAPSHOT,VALID,LOW,2,reviewed,4.0,Gục đầu trên tay bất động xuyên suốt các mốc.

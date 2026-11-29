@@ -1,0 +1,136 @@
+{
+  "dataset_version": "macro-f1-0491-frozen-20261127",
+  "full_windows": 23394,
+  "pose_shape": [
+    23394,
+    40,
+    94
+  ],
+  "scoring": {
+    "model": "blend_full50",
+    "macro_f1": 0.4913624103694156,
+    "accuracy": 0.5363609379637875,
+    "test_scored_windows": 3369,
+    "human_evidence_test_subset": 244
+  },
+  "splits": {
+    "train_logistic": {
+      "windows": 6849,
+      "target_counts": {
+        "MODERATE_OBSERVED_PARTICIPATION": 4272,
+        "HIGH_OBSERVED_PARTICIPATION": 1374,
+        "LOW_OBSERVED_PARTICIPATION": 1203
+      },
+      "source_counts": {
+        "HUMAN_REVIEW_OR_IMPORT": 6818,
+        "HUMAN_TRACK_PROPAGATED": 31
+      }
+    },
+    "train_tcn": {
+      "windows": 2326,
+      "target_counts": {
+        "HIGH_OBSERVED_PARTICIPATION": 1467,
+        "LOW_OBSERVED_PARTICIPATION": 563,
+        "MODERATE_OBSERVED_PARTICIPATION": 296
+      },
+      "source_counts": {
+        "AI_POSE_CONSENSUS": 2155,
+        "REFERENCE_600": 168,
+        "ASTRA_VISUAL_REVIEW": 3
+      }
+    },
+    "val": {
+      "windows": 6706,
+      "target_counts": {
+        "MODERATE_OBSERVED_PARTICIPATION": 3728,
+        "LOW_OBSERVED_PARTICIPATION": 1889,
+        "HIGH_OBSERVED_PARTICIPATION": 1089
+      }
+    },
+    "test": {
+      "windows": 3369,
+      "target_counts": {
+        "MODERATE_OBSERVED_PARTICIPATION": 1971,
+        "HIGH_OBSERVED_PARTICIPATION": 851,
+        "LOW_OBSERVED_PARTICIPATION": 547
+      }
+    }
+  },
+  "val_human_subset": 90,
+  "class_index": {
+    "HIGH_OBSERVED_PARTICIPATION": 0,
+    "MODERATE_OBSERVED_PARTICIPATION": 1,
+    "LOW_OBSERVED_PARTICIPATION": 2
+  },
+  "source_pose_sha256": "5064e50528d9fd053893fec0b3b8b06871433c46f3b751740d6ed4b0659abe16",
+  "files": {
+    "experiment_splits.npz": {
+      "bytes": 121038,
+      "sha256": "3775810ed69ed5e9ee03798b7985688ad2cfed7bae5f4b8a18280ca5c50529f1"
+    },
+    "pose_windows.npz": {
+      "bytes": 78244277,
+      "sha256": "1f54199bf2167651f670fc8775cdb5d05069e918bda22ab593652fb877895762"
+    },
+    "README.md": {
+      "bytes": 1724,
+      "sha256": "2fdd231fc2d750821bf08bbe325e3834bac7d19556834b6fb21006c432021b7f"
+    },
+    "window_manifest.csv": {
+      "bytes": 2562405,
+      "sha256": "e561e2cf06edff3276df0807377e575d9230540d37e98e24f30a7984c262f789"
+    },
+    "annotations/test_annotator_a_snapshot.csv": {
+      "bytes": 9589920,
+      "sha256": "41004349c346830893cef2d9cd95a2bab791f963323c0153221377b6e5562e1e"
+    },
+    "annotations/test_form_for_scoring.csv": {
+      "bytes": 9231803,
+      "sha256": "3c1bc09f35ccbc787d95eca414b3204d05295d46120070be7a20fed7de4fa70b"
+    },
+    "annotations/train_full.csv": {
+      "bytes": 14550818,
+      "sha256": "bee8867d2e36df24f795b98480e11398c30fcf9a01e8f0a2cd9170100f917eef"
+    },
+    "annotations/val_annotator_a.csv": {
+      "bytes": 17348847,
+      "sha256": "392b69cac5b339400d4f74f8c48ff256ba0494b3c35874d6c62b024b8e5386b7"
+    },
+    "provenance/result_reference.json": {
+      "bytes": 171,
+      "sha256": "d61889b6cb5eecdea99fe23952c60ee6f728e2942534cf370b17d4abc1404f5a"
+    },
+    "provenance/selection_protocol.json": {
+      "bytes": 749,
+      "sha256": "5ef6dc1b7535ffb039148e512374fdead0b32e43703886888efc27189cf765d6"
+    },
+    "provenance/test_ai_patch_250.csv": {
+      "bytes": 117555,
+      "sha256": "554440ae0bdba75fedf01662808648097edeac60e7e9e0c10fa565674ee8eb91"
+    },
+    "provenance/test_excluded_213.csv": {
+      "bytes": 144720,
+      "sha256": "d73807091e62f6278e6d24f162cae3c935d7573155a288e16ee324e6d65fb317"
+    },
+    "provenance/test_patch_manifest.json": {
+      "bytes": 725,
+      "sha256": "88ac06303beafc98f99595edc72d956046b913cddb4579ddfafb3b590539adde"
+    },
+    "splits/test.csv": {
+      "bytes": 480913,
+      "sha256": "f603f171346169ef1e46d9e788b9a0a34e54c95a9e699ae04ec09e42784a14e7"
+    },
+    "splits/train_logistic.csv": {
+      "bytes": 1037715,
+      "sha256": "847c9520c1bb09c4b9ac9338c2d7c6d0a896995c32e2e4b819210e52defdd981"
+    },
+    "splits/train_tcn.csv": {
+      "bytes": 333141,
+      "sha256": "5316970c40cfbb31cf4affd07f71776824c9dc3970419110765602456c507ee9"
+    },
+    "splits/val.csv": {
+      "bytes": 773747,
+      "sha256": "53c257ea1b134d65f5ae3725d3b51fa6c37ba5b08f57dfda01aa38293449c7bc"
+    }
+  }
+}

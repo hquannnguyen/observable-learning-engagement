@@ -1,0 +1,89 @@
+{
+  "dataset_version": "reference600-test-tai-v2-20261126",
+  "split_version": "split-v0.1-chronological-embargo30s",
+  "feature_schema_version": "posefeat-v2",
+  "samples": {
+    "train": {
+      "all": 200,
+      "valid": 175,
+      "occluded": 25,
+      "benchmark": 168,
+      "benchmark_class_counts": {
+        "HIGH_OBSERVED_PARTICIPATION": 67,
+        "MODERATE_OBSERVED_PARTICIPATION": 61,
+        "LOW_OBSERVED_PARTICIPATION": 40
+      }
+    },
+    "val": {
+      "all": 100,
+      "valid": 92,
+      "occluded": 8,
+      "benchmark": 90,
+      "benchmark_class_counts": {
+        "HIGH_OBSERVED_PARTICIPATION": 22,
+        "MODERATE_OBSERVED_PARTICIPATION": 52,
+        "LOW_OBSERVED_PARTICIPATION": 16
+      }
+    },
+    "test": {
+      "all": 300,
+      "valid": 280,
+      "occluded": 20,
+      "benchmark": 275,
+      "benchmark_class_counts": {
+        "HIGH_OBSERVED_PARTICIPATION": 62,
+        "MODERATE_OBSERVED_PARTICIPATION": 167,
+        "LOW_OBSERVED_PARTICIPATION": 46
+      }
+    }
+  },
+  "class_index": {
+    "HIGH_OBSERVED_PARTICIPATION": 0,
+    "MODERATE_OBSERVED_PARTICIPATION": 1,
+    "LOW_OBSERVED_PARTICIPATION": 2
+  },
+  "no_behavior_label_index": -1,
+  "sources": {
+    "reference600_tai_test_v2_csv_sha256": "f40d000ef0adf0ad2c06bbdad492c015b8c70c7d379a6269547e9b227681f3a9",
+    "benchmark_manifest_sha256": "e1ee9785bac9fd4f7ded44a86b5cd92c9514c26984a772ad3d130adc8988f208",
+    "source_feature_archive_sha256": "5064e50528d9fd053893fec0b3b8b06871433c46f3b751740d6ed4b0659abe16"
+  },
+  "files": {
+    "annotations/all_600.csv": {
+      "bytes": 274438,
+      "sha256": "f40d000ef0adf0ad2c06bbdad492c015b8c70c7d379a6269547e9b227681f3a9"
+    },
+    "annotations/test.csv": {
+      "bytes": 131529,
+      "sha256": "ebd5e6dbed88f7077f3cdd5a07fdb31a303130829fb6b37961688fbaa1ba6f9e"
+    },
+    "annotations/train.csv": {
+      "bytes": 96307,
+      "sha256": "bebbcf499d47a3a8f98636cfc1bda209deed3ac1a4373060be790ba167c9f7b0"
+    },
+    "annotations/val.csv": {
+      "bytes": 47342,
+      "sha256": "154bcf250cd27c5015493b66e2b4f0d80672fcd071454644898ed5541609ef18"
+    },
+    "pose_all_600.npz": {
+      "bytes": 3713911,
+      "sha256": "3610b59ac6a2f3e41ce830ac916fd413ded1796f74fb1c4c478cc69db3e3d0dd"
+    },
+    "pose_benchmark.npz": {
+      "bytes": 3433220,
+      "sha256": "f3a87ef310411261f2c5654305f993d864cf65e777553e5d89ccdb548e991ed3"
+    },
+    "provenance/test_tai_decisions_300.csv": {
+      "bytes": 66516,
+      "sha256": "a9fcf22e5bdfbe4cadcf09ae2c5e4aa85ce7b63eafe074cc05edb83a646cd64f"
+    },
+    "README.md": {
+      "bytes": 1901,
+      "sha256": "d1296536950e8e103e9a95b4ae6d8a222624e482a15a6aef0114b23d32f94a24"
+    },
+    "window_manifest_600.csv": {
+      "bytes": 106815,
+      "sha256": "4a973e90f0388b165c002c5f9361fdc0b1ed379233f23b399e87ce0af94c65dd"
+    }
+  }
+}

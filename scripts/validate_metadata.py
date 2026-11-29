@@ -100,9 +100,11 @@ def validate_session(session_path: Path) -> Tuple[bool, List[str]]:
             if end is None or not isinstance(end, (int, float)) or end <= (start or 0):
                 errors.append(f"Phase #{idx} ({name}) invalid 'end_ms' ({end}). Must be > start_ms.")
 
-    # 5. Check video files existence
-    video_files = list(session_path.glob("*.mp4")) + list(session_path.glob("*.mov")) + list(session_path.glob("*.avi"))
-    if not video_files:
+    # 5. Check video files existence (inside session_path or sibling <session_name>.<ext>)
+    video_exts = (".mp4", ".mov", ".avi")
+    video_files = [p for ext in video_exts for p in session_path.glob(f"*{ext}")]
+    sibling_video = any((session_path.parent / f"{session_path.name}{ext}").is_file() for ext in video_exts)
+    if not video_files and not sibling_video:
         errors.append(f"Warning: No video files (.mp4, .mov, .avi) found in {session_path}")
 
     return len(errors) == 0, errors

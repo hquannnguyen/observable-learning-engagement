@@ -1,0 +1,12 @@
+{
+  "project": "Macro-F1 optimization on fixed Val",
+  "train_full": 6849,
+  "train_ref": 168,
+  "val_full": 6706,
+  "val_reviewed": 90,
+  "selection": "50% macro-F1 eligible full Val, 50% macro-F1 eligible human-reviewed/imported subset of Val",
+  "reason": "Most full-Val labels are AI or pose; include both sources explicitly",
+  "test": "Score exactly the previous 3,369 Test windows after freezing model selection",
+  "pose_inputs": "normalized pose and motion only; no timestamps, track ids, sessions or label metadata as features",
+  "candidates": "existing Train-only baselines, separately trained class/track-weighted pose classifiers, and fixed mixtures of the best full/reference candidates with bounded Val-selected offsets"
+}

@@ -1,151 +1,176 @@
-"""Pose and motion feature extraction conforming to feature_schema_version: posefeat-v1.
+"""Feature extraction module for pose and motion features.
 
-Implements Task T15 (Pose/motion feature engineering).
-Produces [T, 64] feature tensors consumed by LSTM and TCN models.
-Validated against src/preprocessing/feature_contract.py.
+Implements Task T15:
+Extracts normalized spatial coordinates, temporal velocities, geometric angles,
+and posture stability indicators according to configs/baseline.yaml
+(feature_schema_version: posefeat-v1).
 """
 
 from __future__ import annotations
 
-from typing import Tuple
+import logging
+from typing import List, Tuple
 
 import numpy as np
+import pandas as pd
 
-from src.preprocessing.feature_contract import validate_temporal_features
+logger = logging.getLogger(__name__)
+
+# Anatomical landmark indices
+NOSE = 0
+LEFT_EYE = 1
+RIGHT_EYE = 2
+LEFT_EAR = 3
+RIGHT_EAR = 4
+LEFT_SHOULDER = 5
+RIGHT_SHOULDER = 6
+LEFT_ELBOW = 7
+RIGHT_ELBOW = 8
+LEFT_WRIST = 9
+RIGHT_WRIST = 10
+LEFT_HIP = 11
+RIGHT_HIP = 12
 
 FEATURE_SCHEMA_VERSION = "posefeat-v1"
-FEATURE_DIM = 64
+FEATURE_SCHEMA_VERSION_V2 = "posefeat-v2"
+FEATURE_DIM_V1 = 77
+FEATURE_DIM_V2 = 94  # 77 + 17 keypoint visibility masks
 
 
-def extract_frame_features(kpts: np.ndarray, prev_kpts: np.ndarray | None = None) -> np.ndarray:
-    """Extract 64-dimensional feature vector for a single frame.
+def compute_track_features(
+    track_df: pd.DataFrame,
+    sample_fps: float = 10.0,
+    include_mask: bool = False,
+) -> Tuple[np.ndarray, List[str]]:
+    """Compute per-frame feature vectors for a single continuous track.
 
-    kpts: Shape (17, 3) -> [x, y, conf]
-    Components:
-    - 17 normalized keypoints (x, y, conf): 51 features
-    - 13 geometry and motion features: 13 features
-    Total: 64 features.
+    Args:
+        track_df: DataFrame of pose detections for a single track, sorted by frame_idx.
+        sample_fps: Frame rate for computing velocity (default 10.0 FPS).
+        include_mask: If True, append 17 keypoint-validity mask channels
+            (``posefeat-v2``, 94 dims). Missing keypoints still get 0.0
+            coordinates for model compatibility, but the mask makes the
+            imputation explicit.
+
+    Returns:
+        (feature_matrix [T, F], feature_names [F])
     """
-    feats = np.zeros(FEATURE_DIM, dtype=np.float32)
+    expected_dim = FEATURE_DIM_V2 if include_mask else FEATURE_DIM_V1
+    if track_df.empty:
+        return np.empty((0, expected_dim), dtype=np.float32), []
 
-    # 1. Torso reference scale and center
-    # 5: L_shoulder, 6: R_shoulder, 11: L_hip, 12: R_hip
-    shoulder_center_x = (kpts[5, 0] + kpts[6, 0]) / 2.0
-    shoulder_center_y = (kpts[5, 1] + kpts[6, 1]) / 2.0
-    hip_center_x = (kpts[11, 0] + kpts[12, 0]) / 2.0
-    hip_center_y = (kpts[11, 1] + kpts[12, 1]) / 2.0
+    track_df = track_df.sort_values("frame_idx").copy()
+    T = len(track_df)
 
-    torso_h = np.sqrt((shoulder_center_x - hip_center_x) ** 2 + (shoulder_center_y - hip_center_y) ** 2)
-    shoulder_w = np.sqrt((kpts[5, 0] - kpts[6, 0]) ** 2 + (kpts[5, 1] - kpts[6, 1]) ** 2)
-    ref_scale = max(float(torso_h), float(shoulder_w), 40.0)
-
-    # 2. Normalized keypoints (centered at shoulder center, scaled by ref_scale)
-    norm_kpts = np.zeros((17, 3), dtype=np.float32)
+    # 1. Normalized keypoints (34 features)
+    norm_kpt_cols = []
     for i in range(17):
-        if kpts[i, 2] > 0.05:  # Valid keypoint
-            norm_kpts[i, 0] = (kpts[i, 0] - shoulder_center_x) / ref_scale
-            norm_kpts[i, 1] = (kpts[i, 1] - shoulder_center_y) / ref_scale
-            norm_kpts[i, 2] = kpts[i, 2]
-        else:
-            norm_kpts[i, 0] = 0.0
-            norm_kpts[i, 1] = 0.0
-            norm_kpts[i, 2] = 0.0
+        norm_kpt_cols.extend([f"norm_kpt_{i:02d}_x", f"norm_kpt_{i:02d}_y"])
 
-    feats[:51] = norm_kpts.flatten()
+    # Fallback to raw kpt centered if norm_kpt not yet computed
+    if not all(col in track_df.columns for col in norm_kpt_cols):
+        from src.preprocessing.cleaner import normalize_keypoints
 
-    # 3. Geometry and posture features (13 dims)
-    # Geo 1: Shoulder slope (tilt)
-    shoulder_dy = kpts[6, 1] - kpts[5, 1]
-    shoulder_dx = kpts[6, 0] - kpts[5, 0] + 1e-6
-    shoulder_slope = np.arctan2(shoulder_dy, shoulder_dx)
-    feats[51] = float(shoulder_slope)
+        track_df = normalize_keypoints(track_df, method="torso")
 
-    # Geo 2: Normalized shoulder width
-    feats[52] = float(shoulder_w / ref_scale)
+    raw_kpt_coords = track_df[norm_kpt_cols].to_numpy(dtype=np.float32)
+    # Mask is computed BEFORE imputation, so a missing joint is never presented
+    # as a real (0, 0) observation without a flag.
+    kpt_mask = (
+        np.isfinite(raw_kpt_coords).reshape(T, 17, 2).all(axis=2).astype(np.float32)
+    )
+    kpt_coords = np.nan_to_num(raw_kpt_coords, nan=0.0)
 
-    # Geo 3: Torso angle (relative to vertical)
-    torso_dy = hip_center_y - shoulder_center_y
-    torso_dx = hip_center_x - shoulder_center_x + 1e-6
-    feats[53] = float(np.arctan2(torso_dx, torso_dy))
+    # 2. Keypoint velocities (34 features: delta / dt)
+    dt = 1.0 / sample_fps
+    velocities = np.zeros_like(kpt_coords)
+    if T > 1:
+        velocities[1:] = (kpt_coords[1:] - kpt_coords[:-1]) / dt
+        velocities[0] = velocities[1]  # forward pad first step
 
-    # Geo 4: Head orientation proxy (nose x relative to ear midpoint)
-    ear_mid_x = (kpts[3, 0] + kpts[4, 0]) / 2.0
-    head_yaw_proxy = (kpts[0, 0] - ear_mid_x) / (ref_scale + 1e-6)
-    feats[54] = float(head_yaw_proxy)
+    # 3. Geometric features (6 features)
+    # 3.1 Shoulder slope (roll angle)
+    ls_x = kpt_coords[:, LEFT_SHOULDER * 2]
+    ls_y = kpt_coords[:, LEFT_SHOULDER * 2 + 1]
+    rs_x = kpt_coords[:, RIGHT_SHOULDER * 2]
+    rs_y = kpt_coords[:, RIGHT_SHOULDER * 2 + 1]
+    shoulder_slope = np.arctan2(rs_y - ls_y, rs_x - ls_x + 1e-6)
 
-    # Geo 5: Head down vertical delta (nose y below ear level)
-    ear_mid_y = (kpts[3, 1] + kpts[4, 1]) / 2.0
-    head_pitch_proxy = (kpts[0, 1] - ear_mid_y) / (ref_scale + 1e-6)
-    feats[55] = float(head_pitch_proxy)
+    # 3.2 Head orientation proxy (2D offset from mid-shoulder to nose)
+    nose_x = kpt_coords[:, NOSE * 2]
+    nose_y = kpt_coords[:, NOSE * 2 + 1]
+    mid_shoulder_x = (ls_x + rs_x) / 2.0
+    mid_shoulder_y = (ls_y + rs_y) / 2.0
+    head_proxy_x = nose_x - mid_shoulder_x
+    head_proxy_y = nose_y - mid_shoulder_y
 
-    # Geo 6: Left wrist vertical delta relative to shoulder
-    feats[56] = float((kpts[9, 1] - kpts[5, 1]) / ref_scale)
+    # 3.3 Hand raise indicators (positive when wrist is higher than shoulder in image coords, y points down)
+    lw_y = kpt_coords[:, LEFT_WRIST * 2 + 1]
+    rw_y = kpt_coords[:, RIGHT_WRIST * 2 + 1]
+    left_hand_raised = np.maximum(0.0, ls_y - lw_y)
+    right_hand_raised = np.maximum(0.0, rs_y - rw_y)
 
-    # Geo 7: Right wrist vertical delta relative to shoulder
-    feats[57] = float((kpts[10, 1] - kpts[6, 1]) / ref_scale)
+    # 3.4 Head-down indicator (larger when nose drops significantly below shoulder line)
+    head_down = np.maximum(0.0, nose_y - mid_shoulder_y)
 
-    # Geo 8: Left elbow to shoulder distance
-    feats[58] = float(np.linalg.norm(kpts[7, :2] - kpts[5, :2]) / ref_scale)
+    # 4. Motion energy (1 feature: overall RMS velocity)
+    motion_energy = np.sqrt(np.mean(velocities**2, axis=1, keepdims=True))
 
-    # Geo 9: Right elbow to shoulder distance
-    feats[59] = float(np.linalg.norm(kpts[8, :2] - kpts[6, :2]) / ref_scale)
+    # 5. Quality indicators (2 features)
+    vis_ratio = (
+        track_df["visible_ratio"].to_numpy(dtype=np.float32)[:, None]
+        if "visible_ratio" in track_df.columns
+        else np.ones((T, 1), dtype=np.float32)
+    )
+    mean_conf = (
+        track_df["mean_keypoint_conf"].to_numpy(dtype=np.float32)[:, None]
+        if "mean_keypoint_conf" in track_df.columns
+        else np.ones((T, 1), dtype=np.float32)
+    )
 
-    # Motion features (from previous frame if available)
-    if prev_kpts is not None:
-        nose_vel = np.linalg.norm(kpts[0, :2] - prev_kpts[0, :2]) / ref_scale
-        l_wrist_vel = np.linalg.norm(kpts[9, :2] - prev_kpts[9, :2]) / ref_scale
-        r_wrist_vel = np.linalg.norm(kpts[10, :2] - prev_kpts[10, :2]) / ref_scale
-    else:
-        nose_vel = 0.0
-        l_wrist_vel = 0.0
-        r_wrist_vel = 0.0
+    geom_features = np.column_stack(
+        [
+            shoulder_slope,
+            head_proxy_x,
+            head_proxy_y,
+            left_hand_raised,
+            right_hand_raised,
+            head_down,
+        ]
+    )
 
-    feats[60] = float(nose_vel)
-    feats[61] = float(l_wrist_vel)
-    feats[62] = float(r_wrist_vel)
+    blocks = [
+        kpt_coords,      # 34
+        velocities,      # 34
+        geom_features,   # 6
+        motion_energy,   # 1
+        vis_ratio,       # 1
+        mean_conf,       # 1
+    ]
+    if include_mask:
+        blocks.append(kpt_mask)  # 17
 
-    # Overall visible ratio
-    feats[63] = float(np.mean(kpts[:, 2] > 0.2))
+    feature_matrix = np.hstack(blocks).astype(np.float32)
 
-    return feats
+    # Feature names list
+    feature_names = (
+        norm_kpt_cols
+        + [f"vel_{col}" for col in norm_kpt_cols]
+        + [
+            "shoulder_slope",
+            "head_proxy_x",
+            "head_proxy_y",
+            "left_hand_raised",
+            "right_hand_raised",
+            "head_down",
+            "motion_energy",
+            "visible_ratio",
+            "mean_keypoint_conf",
+        ]
+    )
+    if include_mask:
+        feature_names += [f"kpt_mask_{i:02d}" for i in range(17)]
 
-
-def build_window_features(
-    keypoints_sequence: np.ndarray,
-    target_timesteps: int = 40,
-) -> np.ndarray:
-    """Build [T=40, F=64] model-ready feature tensor for one window.
-
-    keypoints_sequence: Shape (T_obs, 17, 3)
-    target_timesteps: 40 (10 FPS x 4s)
-    """
-    t_obs = len(keypoints_sequence)
-    if t_obs == 0:
-        raise ValueError("Cannot extract features from empty sequence.")
-
-    # Frame-by-frame feature extraction
-    frame_feats = []
-    prev = None
-    for t in range(t_obs):
-        f = extract_frame_features(keypoints_sequence[t], prev_kpts=prev)
-        frame_feats.append(f)
-        prev = keypoints_sequence[t]
-
-    feats_arr = np.array(frame_feats, dtype=np.float32)  # Shape (T_obs, 64)
-
-    # Resample or pad/truncate to exact target_timesteps (e.g. 40)
-    if len(feats_arr) == target_timesteps:
-        final_tensor = feats_arr
-    elif len(feats_arr) < target_timesteps:
-        # Interpolate / pad
-        indices = np.linspace(0, len(feats_arr) - 1, target_timesteps)
-        final_tensor = np.zeros((target_timesteps, FEATURE_DIM), dtype=np.float32)
-        for dim in range(FEATURE_DIM):
-            final_tensor[:, dim] = np.interp(indices, np.arange(len(feats_arr)), feats_arr[:, dim])
-    else:
-        # Downsample uniformly
-        indices = np.linspace(0, len(feats_arr) - 1, target_timesteps).astype(int)
-        final_tensor = feats_arr[indices]
-
-    # Validate against feature contract
-    return validate_temporal_features(final_tensor, expected_timesteps=target_timesteps)
+    # Enforce strictly finite (no NaN or Inf)
+    feature_matrix = np.nan_to_num(feature_matrix, nan=0.0, posinf=1.0, neginf=-1.0)
+    return feature_matrix, feature_names
